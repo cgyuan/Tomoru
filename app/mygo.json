@@ -7,8 +7,8 @@
   "out": "build",
   "resourcesExclude": ["*/llama.files"],
   "updates": {
-    "github": "ACAne0320/Tomoru",
-    "publicKey": "6DlHxc5DY4SdzO8UBBtEBj5RbNyTE+3Zy2UyjbhwCaQ="
+    "github": "cgyuan/Tomoru",
+    "publicKey": "6swuavy0uu5syrwKwAn5AusF8DohC3l3hNXIm0jK3HQ="
   },
   "i18n": {
     "dir": "locales",

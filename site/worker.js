@@ -1,4 +1,4 @@
-const repo = 'https://github.com/ACAne0320/Tomoru';
+const repo = 'https://github.com/cgyuan/Tomoru';
 
 const installers = {
   mac: /^tomoru-.+-arm64\.dmg$/,
