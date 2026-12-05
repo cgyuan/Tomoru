@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.8-beta.1
+
+A beta of Intel Mac support: macOS 26 on Intel gets its own disk image. Everything else is as in
+0.2.7.
 
 ### New
 
