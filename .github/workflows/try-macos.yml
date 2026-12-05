@@ -1,0 +1,37 @@
+name: Try macOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: app/go.mod
+          cache-dependency-path: |
+            app/go.sum
+            engine/asr/go.sum
+      - name: Build what the app ships, and check its licenses
+        run: |
+          for platform in darwin-arm64 darwin-amd64; do
+            scripts/setup.sh $platform
+            scripts/package-licenses.sh --release-check $platform
+          done
+      - name: Build both architectures, signed ad hoc, without uploading
+        working-directory: app
+        env:
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+        run: go tool mygo build -platform darwin/arm64,darwin/amd64 -sign -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            app/build/**/*.dmg
+            app/build/**/*.tar.gz

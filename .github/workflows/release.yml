@@ -48,16 +48,15 @@ jobs:
 
           ## Download
 
-          | | GitHub | Mainland China |
-          |---|---|---|
-          | macOS 26, Apple silicon | [tomoru-$version-arm64.dmg]($releases/tomoru-$version-arm64.dmg) | [tomoru.acane.dev/download/mac](https://tomoru.acane.dev/download/mac?from=cloudflare) |
-          | macOS 26, Intel | [tomoru-$version-amd64.dmg]($releases/tomoru-$version-amd64.dmg) | [tomoru.acane.dev/download/mac-intel](https://tomoru.acane.dev/download/mac-intel?from=cloudflare) |
-          | Windows 10/11 x64 | [tomoru-setup-$version-amd64.exe]($releases/tomoru-setup-$version-amd64.exe) | [tomoru.acane.dev/download/windows](https://tomoru.acane.dev/download/windows?from=cloudflare) |
-          | Windows 10/11 arm64 | [tomoru-setup-$version-arm64.exe]($releases/tomoru-setup-$version-arm64.exe) | [tomoru.acane.dev/download/windows-arm64](https://tomoru.acane.dev/download/windows-arm64?from=cloudflare) |
-          | Linux x64 (Debian, Ubuntu) | [$deb]($releases/$deb) | [tomoru.acane.dev/download/linux](https://tomoru.acane.dev/download/linux?from=cloudflare) |
-          | Linux arm64 (Debian, Ubuntu) | [$deb_arm]($releases/$deb_arm) | [tomoru.acane.dev/download/linux-arm64](https://tomoru.acane.dev/download/linux-arm64?from=cloudflare) |
+          | | GitHub |
+          |---|---|
+          | macOS 26, Apple silicon | [tomoru-$version-arm64.dmg]($releases/tomoru-$version-arm64.dmg) |
+          | macOS 26, Intel | [tomoru-$version-amd64.dmg]($releases/tomoru-$version-amd64.dmg) |
+          | Windows 10/11 x64 | [tomoru-setup-$version-amd64.exe]($releases/tomoru-setup-$version-amd64.exe) |
+          | Windows 10/11 arm64 | [tomoru-setup-$version-arm64.exe]($releases/tomoru-setup-$version-arm64.exe) |
+          | Linux x64 (Debian, Ubuntu) | [$deb]($releases/$deb) |
+          | Linux arm64 (Debian, Ubuntu) | [$deb_arm]($releases/$deb_arm) |
 
-          The mainland China links give the latest release, half an hour at most after it is published.
           $linux
           NOTES
           credits() {
