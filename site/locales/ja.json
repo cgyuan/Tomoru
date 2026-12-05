@@ -87,7 +87,7 @@
   },
   "js": {
     "rollLang": "en",
-    "forMac": "macOS 対応 · Apple シリコン",
+    "forMac": "macOS 対応 · Apple シリコン、Intel",
     "forWindows": "Windows 10/11 対応 · x64",
     "forLinux": "Linux 対応 · x64（.deb）",
     "forWindowsArm": "Windows 10/11 対応 · arm64",
@@ -296,7 +296,7 @@
   },
   "callback": {
     "lead": "ダウンロード後、アプリは自動で更新されます。",
-    "req": "macOS 26 以降 · Apple シリコン　|　Windows 10/11 · x64、arm64　|　Linux · x64、arm64",
+    "req": "macOS 26 以降 · Apple シリコン、Intel　|　Windows 10/11 · x64、arm64　|　Linux · x64、arm64",
     "peekAlt": "Tomoru と頭の上のペンギン・ルビが画面下から顔をのぞかせている"
   },
   "ld": {

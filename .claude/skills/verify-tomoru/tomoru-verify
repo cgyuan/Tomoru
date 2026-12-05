@@ -5,7 +5,10 @@ here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../../.." && pwd)
 root=${TOMORU_VERIFY_ROOT:-${TMPDIR:-/tmp}/tomoru-verify}
 root=${root%/}
-app="$root/build/darwin-arm64/Tomoru.app"
+arch=arm64
+[ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ] || arch=amd64
+platform=darwin-$arch
+app="$root/build/$platform/Tomoru.app"
 exe="$app/Contents/MacOS/Tomoru"
 axbin="$root/ax"
 state="$root/current"
@@ -36,10 +39,10 @@ case "$cmd" in
 build)
 	sign=-
 	[ "${1:-}" = --sign ] && sign=$2
-	[ -x "$repo/app/resources/darwin-arm64/bin/llama-server" ] || die "no resources: run scripts/setup.sh first"
+	[ -x "$repo/app/resources/$platform/bin/llama-server" ] || die "no resources: run scripts/setup.sh first"
 	if [ -f "$state" ] && ours "$(pid_of)"; then die "an instance runs from the build: stop it first"; fi
-	"$repo/scripts/build-engine-mac.sh" >&2
-	"$repo/scripts/build-asr.sh" >&2
+	"$repo/scripts/build-engine-mac.sh" "$platform" >&2
+	"$repo/scripts/build-asr.sh" "$platform" >&2
 	(cd "$repo/app" && go tool mygo build -debug -sign "$sign" -skip-dmg -o "$root/build")
 	revision > "$root/build/revision"
 	echo "built $app"

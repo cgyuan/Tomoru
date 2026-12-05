@@ -9,12 +9,17 @@ Linux)
 	aarch64 | arm64) platform=${1:-linux-arm64} ;;
 	*) platform=${1:-linux-amd64} ;;
 	esac ;;
-*) platform=${1:-darwin-arm64} ;;
+*)
+	if [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ]; then
+		platform=${1:-darwin-arm64}
+	else
+		platform=${1:-darwin-amd64}
+	fi ;;
 esac
 case $platform in
-darwin-arm64)
-	./build-engine-mac.sh
-	./build-asr.sh ;;
+darwin-arm64 | darwin-amd64)
+	./build-engine-mac.sh "$platform"
+	./build-asr.sh "$platform" ;;
 windows-amd64 | windows-arm64)
 	./build-engine-windows.sh "$platform" ;;
 linux-amd64 | linux-arm64)

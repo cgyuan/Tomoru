@@ -27,9 +27,10 @@ The release check still rejects a local `replace` of MyGo.
 
 ## Model and native-library provenance to retain
 
-- **ONNX Runtime:** the supplied sherpa-onnx v1.13.8 libraries of all five platforms
+- **ONNX Runtime:** the supplied sherpa-onnx v1.13.8 libraries of all six platform builds
   identify version 1.28.2. This agrees with the pinned sherpa-onnx
-  [macOS](https://github.com/k2-fsa/sherpa-onnx/blob/11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf/cmake/onnxruntime-osx-arm64.cmake),
+  [macOS arm64](https://github.com/k2-fsa/sherpa-onnx/blob/11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf/cmake/onnxruntime-osx-arm64.cmake),
+  [macOS x64](https://github.com/k2-fsa/sherpa-onnx/blob/11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf/cmake/onnxruntime-osx-x86_64.cmake),
   [Windows x64](https://github.com/k2-fsa/sherpa-onnx/blob/11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf/cmake/onnxruntime-win-x64.cmake),
   [Windows arm64](https://github.com/k2-fsa/sherpa-onnx/blob/11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf/cmake/onnxruntime-win-arm64.cmake),
   [Linux x64](https://github.com/k2-fsa/sherpa-onnx/blob/11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf/cmake/onnxruntime-linux-x86_64.cmake)

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### New
+
+- macOS 26 on Intel Macs gets its own disk image, `tomoru-<version>-amd64.dmg`, beside Apple
+  silicon's `tomoru-<version>-arm64.dmg`. Telling speakers apart needs Apple silicon: its engine
+  has no Intel build.
+
 ## 0.2.7
 
 Tomoru tells two speakers apart, and translating pauses by itself when it is left on with nothing

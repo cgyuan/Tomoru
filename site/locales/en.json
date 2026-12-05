@@ -87,7 +87,7 @@
   },
   "js": {
     "rollLang": "ja",
-    "forMac": "For macOS · Apple silicon",
+    "forMac": "For macOS · Apple silicon, Intel",
     "forWindows": "For Windows 10/11 · x64",
     "forLinux": "For Linux · x64 (.deb)",
     "forWindowsArm": "For Windows 10/11 · arm64",
@@ -297,7 +297,7 @@
   },
   "callback": {
     "lead": "After downloading, the app updates itself.",
-    "req": "macOS 26 or later · Apple silicon　|　Windows 10/11 · x64, arm64　|　Linux · x64, arm64",
+    "req": "macOS 26 or later · Apple silicon, Intel　|　Windows 10/11 · x64, arm64　|　Linux · x64, arm64",
     "peekAlt": "Tomoru and Rubi the penguin peeking out from the bottom of the screen"
   },
   "ld": {

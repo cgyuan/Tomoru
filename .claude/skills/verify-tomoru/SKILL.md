@@ -21,7 +21,7 @@ State lives in `$TMPDIR/tomoru-verify/` (override with `TOMORU_VERIFY_ROOT`): `b
 
 ## Requirements
 
-- macOS 26 on Apple silicon, Go and Xcode tools as in `docs/development.md`.
+- macOS 26 on Apple silicon or Intel, Go and Xcode tools as in `docs/development.md`.
 - `scripts/setup.sh` has been run once: `build` rebuilds the engines it makes, but not the
   llama.cpp and VAD files it fetches.
 - The terminal running the agent has Accessibility permission (System Settings > Privacy &

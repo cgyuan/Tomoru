@@ -2,7 +2,7 @@
 
 [中文](release_zh.md)
 
-How to build a release of Tomoru for macOS, Windows 10 and 11 (x64 and arm64) and Linux (x64 and arm64)
+How to build a release of Tomoru for macOS (Apple silicon and Intel), Windows 10 and 11 (x64 and arm64) and Linux (x64 and arm64)
 and publish it, so that installed apps update to it.
 
 For local contributor builds, use the [development signing instructions](development.md#tools-and-running).
@@ -69,11 +69,12 @@ The certificate and update key below are for official releases.
    installers' links (on GitHub, and the website's for mainland China) and New contributors:
    who the section credits for a pull request or commits, and who for an issue, that no earlier
    section credits for that kind. Then it builds on macOS, on
-   Windows x64 and arm64 (MSYS2) and on Linux x64 (Ubuntu 22.04) and arm64 (Ubuntu 24.04), one after the other: `scripts/setup.sh`, the license release check, then
+   Windows x64 and arm64 (MSYS2) and on Linux x64 (Ubuntu 22.04) and arm64 (Ubuntu 24.04), one after the other: `scripts/setup.sh` for each architecture, the license release check, then
    `go tool mygo build -upload`, which signs the apps and their updates and uploads them to the
-   draft. A tag with a hyphen (`v0.2.0-beta.1`) makes a prerelease. "Re-run failed jobs" builds a
+   draft. The macOS job builds Apple silicon and Intel on an Apple silicon runner, which
+   cross-compiles the other architecture. A tag with a hyphen (`v0.2.0-beta.1`) makes a prerelease. "Re-run failed jobs" builds a
    failed platform again into the same draft.
-5. Try the draft's files before publishing. On a Mac, `tomoru-<version>-arm64.dmg`: first-run
+5. Try the draft's files before publishing. On Apple silicon, `tomoru-<version>-arm64.dmg`, and on an Intel Mac, `tomoru-<version>-amd64.dmg`: first-run
    permissions, real audio with Apple and local ASR, language and scene changes, shortcuts,
    subtitle placement, history after a slow translation, settings after relaunch, and quitting
    during active work. On Windows 11 x64, `tomoru-setup-<version>-amd64.exe`: the guide from the
@@ -105,6 +106,15 @@ cd app
 MYGO_UPDATER_PRIVATE_KEY="$(cat ~/.config/tomoru/update-keys/mygo-update.key)" go tool mygo build -upload
 ```
 
+An Apple silicon Mac builds both, naming the other platform to cross-compile it:
+
+```sh
+scripts/setup.sh darwin-amd64
+scripts/package-licenses.sh --release-check darwin-amd64
+cd app
+MYGO_UPDATER_PRIVATE_KEY="$(cat ~/.config/tomoru/update-keys/mygo-update.key)" go tool mygo build -platform darwin/arm64,darwin/amd64 -upload
+```
+
 On Windows 11, in MSYS2's MINGW64 shell (CLANGARM64 on arm64) with the tools the
 [development guide](development.md#windows) lists and `diffutils` (`pacman -S diffutils`); MyGo downloads NSIS for the installer the first
 time:
@@ -128,8 +138,8 @@ cd app
 MYGO_UPDATER_PRIVATE_KEY="$(cat ~/.config/tomoru/update-keys/mygo-update.key)" go tool mygo build -upload
 ```
 
-`build/darwin-arm64/` then holds the app, the disk image, the update archive, deltas from earlier
-versions, `update-darwin-arm64.json` and `install.sh`; `build/windows-<arch>/` holds `Tomoru.exe`
+`build/darwin-<arch>/` then holds the app, the disk image, the update archive, deltas from earlier
+versions, `update-darwin-<arch>.json` and `install.sh`; `build/windows-<arch>/` holds `Tomoru.exe`
 with `bin/`, `vad/` and `licenses/` beside it, and the installer; `build/linux-<arch>/` holds `tomoru`
 with the same beside it, its `tar.gz`, which `install.sh` and the updater install, and the Debian
 package. The Windows app is not signed: SmartScreen warns on its first launch ("More info", then

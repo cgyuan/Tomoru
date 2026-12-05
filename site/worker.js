@@ -2,6 +2,7 @@ const repo = 'https://github.com/ACAne0320/Tomoru';
 
 const installers = {
   mac: /^tomoru-.+-arm64\.dmg$/,
+  'mac-intel': /^tomoru-.+-amd64\.dmg$/,
   windows: /^tomoru-setup-.+-amd64\.exe$/,
   'windows-arm64': /^tomoru-setup-.+-arm64\.exe$/,
   linux: /^tomoru_.+_amd64\.deb$/,
@@ -11,7 +12,7 @@ const installers = {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const os = url.pathname.match(/^\/download\/(mac|windows(?:-arm64)?|linux(?:-arm64)?)\/?$/)?.[1];
+    const os = url.pathname.match(/^\/download\/(mac(?:-intel)?|windows(?:-arm64)?|linux(?:-arm64)?)\/?$/)?.[1];
     if (!os) return env.ASSETS.fetch(request);
     const latest = await readLatest(env);
     const name = latest?.files[os];

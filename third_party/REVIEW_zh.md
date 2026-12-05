@@ -22,8 +22,9 @@ Linux 修复的版本：Wayland 下字幕留在最上层，XWayland 下的全局
 
 ## 需要保留的模型和原生库来源
 
-- **ONNX Runtime：** sherpa-onnx v1.13.8 提供的五个平台动态库都标识为 1.28.2，与其固定的
-  [macOS](https://github.com/k2-fsa/sherpa-onnx/blob/11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf/cmake/onnxruntime-osx-arm64.cmake)、
+- **ONNX Runtime：** sherpa-onnx v1.13.8 提供的六个平台构建的动态库都标识为 1.28.2，与其固定的
+  [macOS arm64](https://github.com/k2-fsa/sherpa-onnx/blob/11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf/cmake/onnxruntime-osx-arm64.cmake)、
+  [macOS x64](https://github.com/k2-fsa/sherpa-onnx/blob/11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf/cmake/onnxruntime-osx-x86_64.cmake)、
   [Windows x64](https://github.com/k2-fsa/sherpa-onnx/blob/11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf/cmake/onnxruntime-win-x64.cmake)、
   [Windows arm64](https://github.com/k2-fsa/sherpa-onnx/blob/11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf/cmake/onnxruntime-win-arm64.cmake)、
   [Linux x64](https://github.com/k2-fsa/sherpa-onnx/blob/11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf/cmake/onnxruntime-linux-x86_64.cmake)
