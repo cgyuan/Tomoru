@@ -18,6 +18,11 @@
   else if (/Win/i.test(plat) || /Windows/.test(ua)) os = 'windows', offer(os, t.forWindows);
   else if (/Linux/i.test(plat) || /Linux/.test(ua)) os = 'linux', offer(os, t.forLinux);
   if (os === 'linux' && /aarch64|arm64/i.test(`${navigator.platform} ${ua}`)) offer(...arm.linux);
+  if (os === 'mac') {
+    navigator.userAgentData?.getHighEntropyValues?.(['architecture'])
+      .then(({ architecture }) => { if (architecture === 'x86') offer('mac-intel', t.forMac); })
+      .catch(() => {});
+  }
   if (arm[os] && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
     navigator.userAgentData.getHighEntropyValues(['architecture'])
       .then(({ architecture }) => { if (architecture === 'arm') offer(...arm[os]); })

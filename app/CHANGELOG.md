@@ -26,6 +26,14 @@ computer, and its text shows as it is said even when the server has no live tran
   the settings say so. A server of your own needs no API key unless you set one. ([#217](https://github.com/ACAne0320/Tomoru/issues/217) by
   @fisk26449-sketch, [#218](https://github.com/ACAne0320/Tomoru/pull/218))
 
+## Unreleased
+
+### New
+
+- macOS 26 on Intel Macs gets its own disk image, `tomoru-<version>-amd64.dmg`, beside Apple
+  silicon's `tomoru-<version>-arm64.dmg`. Telling speakers apart needs Apple silicon: its engine
+  has no Intel build.
+
 ## 0.2.7
 
 Tomoru tells two speakers apart, and translating pauses by itself when it is left on with nothing

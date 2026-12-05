@@ -50,7 +50,8 @@ jobs:
 
           | | GitHub | Mainland China |
           |---|---|---|
-          | macOS (Apple silicon) | [tomoru-$version-arm64.dmg]($releases/tomoru-$version-arm64.dmg) | [tomoru.acane.dev/download/mac](https://tomoru.acane.dev/download/mac?from=cloudflare) |
+          | macOS 26, Apple silicon | [tomoru-$version-arm64.dmg]($releases/tomoru-$version-arm64.dmg) | [tomoru.acane.dev/download/mac](https://tomoru.acane.dev/download/mac?from=cloudflare) |
+          | macOS 26, Intel | [tomoru-$version-amd64.dmg]($releases/tomoru-$version-amd64.dmg) | [tomoru.acane.dev/download/mac-intel](https://tomoru.acane.dev/download/mac-intel?from=cloudflare) |
           | Windows 10/11 x64 | [tomoru-setup-$version-amd64.exe]($releases/tomoru-setup-$version-amd64.exe) | [tomoru.acane.dev/download/windows](https://tomoru.acane.dev/download/windows?from=cloudflare) |
           | Windows 10/11 arm64 | [tomoru-setup-$version-arm64.exe]($releases/tomoru-setup-$version-arm64.exe) | [tomoru.acane.dev/download/windows-arm64](https://tomoru.acane.dev/download/windows-arm64?from=cloudflare) |
           | Linux x64 (Debian, Ubuntu) | [$deb]($releases/$deb) | [tomoru.acane.dev/download/linux](https://tomoru.acane.dev/download/linux?from=cloudflare) |
@@ -126,14 +127,16 @@ jobs:
           security list-keychains -d user -s "$keychain" login.keychain
       - name: Build what the app ships, and check its licenses
         run: |
-          scripts/setup.sh darwin-arm64
-          scripts/package-licenses.sh --release-check darwin-arm64
+          for platform in darwin-arm64 darwin-amd64; do
+            scripts/setup.sh $platform
+            scripts/package-licenses.sh --release-check $platform
+          done
       - name: Build and upload
         working-directory: app
         env:
           GH_TOKEN: ${{ github.token }}
           MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
-        run: go tool mygo build -upload
+        run: go tool mygo build -platform darwin/arm64,darwin/amd64 -upload
 
   windows:
     needs: [draft, macos]

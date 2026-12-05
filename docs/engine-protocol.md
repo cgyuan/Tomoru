@@ -14,7 +14,7 @@ every platform. The app runs the engine as a child process and talks to it in JS
   side can add fields without breaking the other.
 
 The macOS engine is `engine/mac` (Swift: Core Audio tap + SpeechAnalyzer), built as
-`tomoru-engine` into `app/resources/darwin-arm64/bin/`. The Windows engine is `engine/windows`
+`tomoru-engine` into `app/resources/darwin-<arch>/bin/`. The Windows engine is `engine/windows`
 (Go, its calls into Windows in C: WASAPI's endpoint and process loopback, waveOut playback, and a window of its own to select
 a part of the screen), built as `tomoru-engine.exe` into `app/resources/windows-<arch>/bin/` by
 `scripts/build-engine-windows.sh`. The Linux engine is `engine/linux` (Go, its calls into

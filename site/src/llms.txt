@@ -57,7 +57,7 @@ Tomoru (灯る, “to light up”) captures system audio, not the microphone, re
 - [On-device models, English]({{site}}/en/help/offline/)
 - [On-device models, Japanese]({{site}}/ja/help/offline/)
 - [On-device models, Korean]({{site}}/ko/help/offline/)
-- [Download macOS]({{site}}/download/mac): .dmg, Apple silicon
+- [Download macOS]({{site}}/download/mac): .dmg, Apple silicon or Intel
 - [Download Windows]({{site}}/download/windows): .exe, x64
 - [Download Windows arm64]({{site}}/download/windows-arm64): .exe, arm64
 - [Download Linux]({{site}}/download/linux): .deb, x64

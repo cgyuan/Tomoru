@@ -108,7 +108,7 @@ if [ "$go" = 1 ]; then
     deadcode=$(tool deadcode golang.org/x/tools/cmd/deadcode v0.52.0)
     (
         cd "$root/app"
-        for target in darwin/arm64 windows/amd64 linux/amd64; do
+        for target in darwin/arm64 darwin/amd64 windows/amd64 linux/amd64; do
             export GOOS="${target%/*}" GOARCH="${target#*/}" CGO_ENABLED=0
             analyze
         done

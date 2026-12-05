@@ -8,7 +8,7 @@
 
 ### macOS
 
-桌面开发需要 Apple silicon、macOS 26、Go 1.27.3（以各 `go.mod` 为准）及 Xcode 26 或它的命令行工具（`xcode-select --install`，Swift 6.2 或更新版本）。Go 下载依赖和首次准备随包资源需要联网。
+桌面开发需要 macOS 26（Apple 芯片或 Intel）、Go 1.27.3（以各 `go.mod` 为准）及 Xcode 26 或它的命令行工具（`xcode-select --install`，Swift 6.2 或更新版本）。Go 下载依赖和首次准备随包资源需要联网。`scripts/setup.sh` 按当前 Mac 的架构构建引擎：要构建另一种架构就写明平台，`darwin-arm64` 或 `darwin-amd64`，两者交叉编译。
 
 从仓库根目录执行：
 
@@ -17,12 +17,14 @@ scripts/setup.sh              # 首次运行，改了 engine/ 之后再运行
 cd app
 go tool mygo dev              # 改代码后自动重新构建并重启
 go test ./...
-go tool mygo build -sign -    # 本机测试用的包，在 app/build/darwin-arm64/
+go tool mygo build -sign -    # 本机测试用的包，在 app/build/darwin-<arch>/
 ```
 
 `scripts/setup.sh` 构建引擎和 tomoru-asr，下载人声检测和 llama-server，都放进 `app/resources/<os>-<arch>/`。`go tool mygo dev` 也监视这个目录，所以在 app 运行时执行它（或只执行 `scripts/build-engine-mac.sh`），app 会带着新引擎重启。开发版叫 `Tomoru Dev`（`dev.acane.tomoru.dev`），权限和设置与已安装的 Tomoru 分开。`go run . --guide` 再次进入引导。`go tool mygo dev -background` 启动和每次重建后都不把 app 带到前台，保存代码时焦点留在编辑器里。
 
-`-sign -` 使用 ad-hoc 临时签名，供本机测试，产物在 `app/build/darwin-arm64/`。它只为这次命令覆盖 `macos.signingIdentity`，贡献者无需持有发布证书，也无需修改 `app/mygo.json`。`go tool mygo dev` 默认也使用临时签名。若要用固定身份测试权限，可以传入自己的证书：`-sign "你的证书名称"`，见 MyGo 的 [构建参数](https://github.com/egoist/mygo/blob/main/docs/cli.md#mygo-build)。正式发布仍使用现有证书和更新密钥，见 [发布指南](release_zh.md)。
+`-sign -` 使用 ad-hoc 临时签名，供本机测试，产物在 `app/build/darwin-<arch>/`。它只为这次命令覆盖 `macos.signingIdentity`，贡献者无需持有发布证书，也无需修改 `app/mygo.json`。`go tool mygo dev` 默认也使用临时签名。若要用固定身份测试权限，可以传入自己的证书：`-sign "你的证书名称"`，见 MyGo 的 [构建参数](https://github.com/egoist/mygo/blob/main/docs/cli.md#mygo-build)。正式发布仍使用现有证书和更新密钥，见 [发布指南](release_zh.md)。
+
+在 Intel 上没有区分说话人：NeMo-Speech.cpp 不提供 macOS x64 运行时，app 在那里不显示这项。
 
 ### Windows
 

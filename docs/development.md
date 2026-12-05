@@ -10,9 +10,11 @@ product's and UI's rules are in the [design system](design-system.md).
 
 ### macOS
 
-Desktop development needs Apple silicon, macOS 26, Go 1.27.3 (as the `go.mod` files say) and
-Xcode 26 or its Command Line Tools (`xcode-select --install`, Swift 6.2 or later). Downloading Go dependencies and preparing the bundled resources for
-the first time needs a network connection.
+Desktop development needs macOS 26 on Apple silicon or Intel, Go 1.27.3 (as the `go.mod` files
+say) and Xcode 26 or its Command Line Tools (`xcode-select --install`, Swift 6.2 or later).
+Downloading Go dependencies and preparing the bundled resources for the first time needs a network
+connection. `scripts/setup.sh` builds the engines for the Mac it runs on: name the platform to
+build the other one, `darwin-arm64` or `darwin-amd64`, which cross-compiles.
 
 From the repository root:
 
@@ -21,7 +23,7 @@ scripts/setup.sh              # once, and again after changing engine/
 cd app
 go tool mygo dev              # rebuilds and restarts the app as you edit
 go test ./...
-go tool mygo build -sign -    # a local package in app/build/darwin-arm64/
+go tool mygo build -sign -    # a local package in app/build/darwin-<arch>/
 ```
 
 `scripts/setup.sh` builds the engine and tomoru-asr and fetches the voice detector and
@@ -33,12 +35,15 @@ again. `go tool mygo dev -background` starts it, and again after each rebuild, w
 to the front, so the editor keeps the focus as you save.
 
 `-sign -` signs the app ad hoc for local testing and writes the package to
-`app/build/darwin-arm64/`. It overrides `macos.signingIdentity` for this command, so contributors
+`app/build/darwin-<arch>/`. It overrides `macos.signingIdentity` for this command, so contributors
 do not need the release certificate or a change to `app/mygo.json`. `go tool mygo dev` also uses
 ad-hoc signing by default. To keep a stable identity for local permission testing, pass your own
 certificate with `-sign "Your certificate name"`; see MyGo's [build flags](https://github.com/egoist/mygo/blob/main/docs/cli.md#mygo-build).
 Official releases use the existing certificate and update key, as described in the
 [release guide](release.md).
+
+On Intel, telling speakers apart is off: NeMo-Speech.cpp ships no macOS x64 runtime, so the app
+hides it there.
 
 ### Windows
 

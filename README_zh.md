@@ -40,7 +40,7 @@
 
 | 平台 | 要求 |
 |---|---|
-| macOS | macOS 26 或更新，Apple 芯片 |
+| macOS | macOS 26 或更新，Apple 芯片或 Intel |
 | Windows | Windows 10/11，x64 或 arm64 |
 | Linux | x64：Ubuntu 22.04 或同样新的发行版；arm64：Ubuntu 24.04 或同样新的发行版（GNOME 或 KDE） |
 
@@ -48,7 +48,7 @@
 
 从 [Releases](https://github.com/ACAne0320/Tomoru/releases) 下载最新版本，安装后会自动更新。
 
-- **macOS**：打开 `.dmg` 并将 Tomoru 拖入「应用程序」。首次打开若提示无法验证（尚未经 Apple 公证），前往 系统设置 › 隐私与安全性，点击 **仍要打开**。
+- **macOS**：打开对应芯片的 `.dmg`（Apple 芯片用 `-arm64`，Intel 用 `-amd64`）并将 Tomoru 拖入「应用程序」。首次打开若提示无法验证（尚未经 Apple 公证），前往 系统设置 › 隐私与安全性，点击 **仍要打开**。
 - **Windows**：运行安装程序。若 SmartScreen 警告，点击 **更多信息** › **仍要运行**。
 - **Linux**：建议使用下方终端命令安装（适用各发行版且支持自动更新）。Releases 中也提供 `.deb` 安装包，但不支持自动更新。
 

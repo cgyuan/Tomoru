@@ -58,7 +58,7 @@ your screen.
 
 | Platform | Requirements |
 |---|---|
-| macOS | macOS 26 or later, Apple silicon |
+| macOS | macOS 26 or later, Apple silicon or Intel |
 | Windows | Windows 10/11, x64 or arm64 |
 | Linux | x64, Ubuntu 22.04 or newer; arm64, Ubuntu 24.04 or newer (GNOME or KDE) |
 
@@ -66,7 +66,7 @@ your screen.
 
 Download the latest installer from [Releases](https://github.com/ACAne0320/Tomoru/releases). Tomoru updates itself after installation.
 
-- **macOS**: Open the `.dmg` and drag Tomoru to Applications. On first launch, allow it in System Settings › Privacy & Security › **Open Anyway** (not yet notarized by Apple).
+- **macOS**: Open the `.dmg` for your Mac's chip (`-arm64` for Apple silicon, `-amd64` for Intel) and drag Tomoru to Applications. On first launch, allow it in System Settings › Privacy & Security › **Open Anyway** (not yet notarized by Apple).
 - **Windows**: Run the setup installer. When SmartScreen warns, click **More info**, then **Run anyway**.
 - **Linux**: Use the terminal command below for auto-updates across distributions. A `.deb` package is also in Releases (without auto-updates).
 
